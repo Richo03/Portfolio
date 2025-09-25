@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous">
+    </script>
+</head>
+<body>
+    <h1>Judul</h1>
+
+    <p class="paragraf1">Lorem ipsum dolor sit amet consectetur adipisicing elit. Laborum veritatis repudiandae blanditiis optio obcaecati corporis,
+        sit maxime numquam libero tempora consequatur nulla eveniet, sint reiciendis! Impedit sint sed ex perferendis.
+    </p>
+
+    <div class="main">
+        <p class="intro">paragraf intro</p>
+    </div>
+
+    <button id="button">Ubah Text</button>
+    <h1>List fakultas</h1>
+    <select name="" id="#dropdown">
+        <option value=""></option>></option>
+    </select>
+
+    <script>
+        // const judul = document.getElementsByTagName('h1')[0]
+        // judul.textContent = "diubah dengan js"
+
+        // $('h1').text('Diubah dari JQuery')
+        // $('.paragraf1').text('paragraf baru dari jquery')
+        // $('div.main > p.intro').text('kombinasi selektor').css({
+        //     'color': 'darkgreen',
+        //     'font-size': '50px',
+        //     'font-weight': 'bold'
+        // })
+        // $('#button').click(function(){
+        //     $('div.main > p.intro').text('button diklik')
+        //     $('h1').toggle()
+        // })
+
+        const data = fetch('https://dev-api.up.railway.app/api/v1/faculties')
+            .then(data  => data.json())
+            .then(faculty => console.log(faculty))
+            .catch(error => console.log(error))
+
+        async function LoadData() {
+            try {
+                const data = await fetch('https://dev-api.up.railway.app/api/v1/faculties')
+                const faculties = await data.json()
+                console.log(faculties)
+            } catch (error) {
+                console.error("Oopss! Internet server error")
+            }
+        }
+        
+        console.log(data)
+    </script>
+</body>
+</html>
